@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Water Jars</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header><h1>🛒 Place Your Order</h1></header>
+<nav class="nav">
+  <a href="index.html">🏠 Home</a>
+  <a href="order.html">🛒 Order Now</a>
+  <a href="feedback.html">💬 Feedback</a>
+  <a href="payments.html">💳 Payments</a>
+  <a href="admin.html">⚙️ Admin</a>
+</nav>
+
+<section class="form-box">
+  <h2>Quick Order Form</h2>
+  <form onsubmit="sendOrder(); return false;">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="text" id="address" placeholder="Your Address" required>
+    <input type="number" id="quantity" placeholder="Number of Jars" required>
+    <select id="type">
+      <option value="Normal Pickup">Normal Pickup</option>
+      <option value="Normal Delivery">Normal Delivery</option>
+      <option value="Chilled">Chilled</option>
+    </select>
+    <button class="btn" type="submit">Send Order via WhatsApp</button>
+  </form>
+</section>
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/919623634224" class="whatsapp-float" target="_blank">
+  💬 Chat on WhatsApp
+</a>
+<section class="form-box">
+  <h2>Quick Order Form</h2>
+  <form action="backend/save_order.php" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="text" name="address" placeholder="Your Address" required>
+    <input type="number" name="quantity" placeholder="Number of Jars" required>
+    <select name="type">
+      <option value="Normal Pickup">Normal Pickup</option>
+      <option value="Normal Delivery">Normal Delivery</option>
+      <option value="Chilled">Chilled</option>
+    </select>
+    <button class="btn" type="submit">Send Order</button>
+  </form>
+</section>
+
+<script>
+function sendOrder() {
+  let name = document.getElementById("name").value;
+  let address = document.getElementById("address").value;
+  let quantity = document.getElementById("quantity").value;
+  let type = document.getElementById("type").value;
+  let message = `Order from ${name}, Address: ${address}, Quantity: ${quantity}, Type: ${type}`;
+  window.open(`https://wa.me/919623634224?text=${encodeURIComponent(message)}`, "_blank");
+}
+</script>
+<form action="backend/save_order.php" method="POST">
+  <input type="text" name="name" placeholder="Your Name" required>
+  <input type="text" name="address" placeholder="Your Address" required>
+  <input type="number" name="quantity" placeholder="Number of Jars" required>
+  <select name="type">
+    <option value="Normal Pickup">Normal Pickup</option>
+    <option value="Normal Delivery">Normal Delivery</option>
+    <option value="Chilled">Chilled</option>
+  </select>
+  <button class="btn" type="submit">Send Order</button>
+</form>
+
+<footer>
+  <p>📞 Call / WhatsApp: +91 96236 34224</p>
+</footer>
+</body>
+</html>

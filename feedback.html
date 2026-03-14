@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Feedback</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header><h1>💬 Customer Feedback</h1></header>
+<nav class="nav">
+  <a href="index.html">🏠 Home</a>
+  <a href="order.html">🛒 Order Now</a>
+  <a href="feedback.html">💬 Feedback</a>
+  <a href="payments.html">💳 Payments</a>
+  <a href="admin.html">⚙️ Admin</a>
+</nav>
+
+<div class="feedback">
+  <h2>What Our Customers Say</h2>
+  <p>⭐ “Great service, always on time!”</p>
+  <p>⭐ “Best chilled water jars for our wedding function!”</p>
+  <p>⭐ “Affordable and reliable supplier in Bidkin.”</p>
+</div>
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/919623634224" class="whatsapp-float" target="_blank">
+  💬 Chat on WhatsApp
+</a>
+
+<section class="form-box">
+  <h2>Leave Your Feedback</h2>
+  <form onsubmit="saveFeedback(); return false;">
+    <input type="text" id="fbName" placeholder="Your Name" required>
+    <textarea id="fbText" placeholder="Your Feedback" required></textarea>
+    <button class="btn" type="submit">Submit Feedback</button>
+  </form>
+</section>
+
+<script>
+function saveFeedback() {
+  let fbName = document.getElementById("fbName").value;
+  let fbText = document.getElementById("fbText").value;
+  alert("Thank you, " + fbName + "! Your feedback: " + fbText);
+}
+</script>
+
+<footer>
+  <p>📞 Call / WhatsApp: +91 96236 34224</p>
+</footer>
+</body>
+</html>
